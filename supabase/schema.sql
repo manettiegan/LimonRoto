@@ -47,3 +47,8 @@ drop policy if exists socios on ajustes;
 create policy socios on pedidos for all to authenticated using (true) with check (true);
 create policy socios on gastos  for all to authenticated using (true) with check (true);
 create policy socios on ajustes for all to authenticated using (true) with check (true);
+
+-- Permisos de la API para usuarios con sesión iniciada
+-- (necesario si el proyecto se creó sin "Grant API access to new tables automatically").
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on pedidos, gastos, ajustes to authenticated;
